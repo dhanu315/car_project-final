@@ -1,0 +1,175 @@
+@model CRMS.ViewModels.DriverEditViewModel
+@{
+    ViewData["Title"] = "Edit Driver";
+    ViewData["BodyClass"] = "driver-form-bg";
+}
+
+<div class="driver-form-container">
+    <div class="form-header mb-4">
+        <h1 class="form-title">
+            <i class="fas fa-user-edit me-3"></i>
+            Edit Driver
+        </h1>
+        <p class="form-subtitle text-muted">Update driver information</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="driver-form-card">
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    <input asp-for="Id" type="hidden" />
+                    
+                    <div class="row">
+                        <!-- Personal Information -->
+                        <div class="col-md-6">
+                            <div class="form-section">
+                                <h5 class="section-title">
+                                    <i class="fas fa-user me-2"></i>
+                                    Personal Information
+                                </h5>
+                                
+                                <div class="mb-3">
+                                    <label asp-for="Name" class="form-label">Full Name *</label>
+                                    <input asp-for="Name" class="form-control" placeholder="Enter full name">
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="Age" class="form-label">Age *</label>
+                                    <input asp-for="Age" type="number" class="form-control" placeholder="Enter age" min="18" max="70">
+                                    <span asp-validation-for="Age" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="PhoneNumber" class="form-label">Phone Number *</label>
+                                    <input asp-for="PhoneNumber" class="form-control" placeholder="Enter phone number">
+                                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="NIC" class="form-label">NIC Number *</label>
+                                    <input asp-for="NIC" class="form-control" placeholder="Enter NIC number">
+                                    <span asp-validation-for="NIC" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Professional Information -->
+                        <div class="col-md-6">
+                            <div class="form-section">
+                                <h5 class="section-title">
+                                    <i class="fas fa-id-card me-2"></i>
+                                    Professional Information
+                                </h5>
+
+                                <div class="mb-3">
+                                    <label asp-for="DrivingLicense" class="form-label">Driving License *</label>
+                                    <input asp-for="DrivingLicense" class="form-control" placeholder="Enter driving license number">
+                                    <span asp-validation-for="DrivingLicense" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="Location" class="form-label">Location *</label>
+                                    <input asp-for="Location" class="form-control" placeholder="Enter current location">
+                                    <span asp-validation-for="Location" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="ProfileImage" class="form-label">Profile Image URL</label>
+                                    <input asp-for="ProfileImage" class="form-control" placeholder="Enter image URL">
+                                    <small class="form-text text-muted">Leave empty to use default image</small>
+                                    <span asp-validation-for="ProfileImage" class="text-danger"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="DocumentView" class="form-label">Document Image URL</label>
+                                    <input asp-for="DocumentView" class="form-control" placeholder="Enter document image URL">
+                                    <small class="form-text text-muted">License or ID document image</small>
+                                    <span asp-validation-for="DocumentView" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Availability Status -->
+                    <div class="form-section">
+                        <h5 class="section-title">
+                            <i class="fas fa-toggle-on me-2"></i>
+                            Availability Status
+                        </h5>
+                        
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input asp-for="IsAvailable" class="form-check-input" type="checkbox" id="isAvailable">
+                                <label class="form-check-label" for="isAvailable">
+                                    Driver is available for assignments
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <a asp-action="Index" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Cancel
+                        </a>
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-info btn-lg">
+                            <i class="fas fa-eye me-2"></i>View Details
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-save me-2"></i>Update Driver
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            // Form validation and enhancement
+            $('form').on('submit', function(e) {
+                var isValid = true;
+                
+                // Check required fields
+                $('input[required]').each(function() {
+                    if ($(this).val().trim() === '') {
+                        $(this).addClass('is-invalid');
+                        isValid = false;
+                    } else {
+                        $(this).removeClass('is-invalid');
+                    }
+                });
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    showAlert('warning', 'Please fill in all required fields.');
+                }
+            });
+            
+            // Real-time validation
+            $('input[required]').on('blur', function() {
+                if ($(this).val().trim() === '') {
+                    $(this).addClass('is-invalid');
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+        });
+        
+        function showAlert(type, message) {
+            var alertHtml = '<div class="alert alert-' + type + ' alert-dismissible fade show" role="alert">' +
+                message +
+                '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>' +
+                '</div>';
+            $('.driver-form-container').prepend(alertHtml);
+            
+            setTimeout(function() {
+                $('.alert').fadeOut();
+            }, 3000);
+        }
+    </script>
+}

@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    ViewData["BodyClass"] = "home-bg";
+}
+
+<section class="hero position-relative">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative z-1">
+        <div class="hero-content text-center text-white">
+            <div class="badge bg-primary bg-opacity-75 rounded-pill px-3 py-2 mb-3 animate-fade-in">FAST • EASY • RELIABLE</div>
+            <h1 class="display-3 fw-bold mb-3 animate-slide-up">
+                Rent your <span class="text-gradient">Dream Ride</span>
+            </h1>
+            <p class="lead mb-4 animate-slide-up delay-1">Browse. Book. Drive away in minutes.</p>
+            <div class="d-flex gap-2 justify-content-center animate-slide-up delay-2">
+                <a class="btn btn-lg btn-primary shadow" asp-controller="Cars" asp-action="Index">Browse Cars</a>
+                <a class="btn btn-lg btn-accent-red shadow" href="#features">Join Us</a>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-indicator text-white-50">Scroll</div>
+    <div class="hero-car-frame d-none d-md-block">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.j7_aeP6GwBecSfYl3ta_DwHaEo?w=2560&h=1600&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Featured Car" />
+    </div>
+</section>
+
+<section id="features" class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm feature-card">
+                <div class="ratio ratio-16x9 overflow-hidden rounded-top">
+                    <img class="w-100 h-100 object-fit-cover feature-thumb" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop" alt="Wide Selection" />
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Wide Selection</h5>
+                    <p class="card-text text-muted">Economy to luxury — find the perfect car for any trip.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm feature-card">
+                <div class="ratio ratio-16x9 overflow-hidden rounded-top">
+                    <img class="w-100 h-100 object-fit-cover feature-thumb" src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1200&auto=format&fit=crop" alt="Transparent Pricing" />
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Transparent Pricing</h5>
+                    <p class="card-text text-muted">Clear daily rates with no hidden fees. Know before you go.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm feature-card">
+                <div class="ratio ratio-16x9 overflow-hidden rounded-top">
+                    <img class="w-100 h-100 object-fit-cover feature-thumb" src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?q=80&w=1200&auto=format&fit=crop" alt="Quick Booking" />
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">Quick Booking</h5>
+                    <p class="card-text text-muted">Reserve in seconds and hit the road faster.</p>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>

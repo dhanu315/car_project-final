@@ -1,0 +1,299 @@
+@model CRMS.ViewModels.DriverStatsViewModel
+@{
+    ViewData["Title"] = "Driver Management";
+    ViewData["BodyClass"] = "driver-management-bg";
+}
+
+<div class="driver-management-container">
+    <!-- Header Section -->
+    <div class="page-header mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="page-title">
+                    <i class="fas fa-users-cog me-3"></i>
+                    Driver Management
+                </h1>
+                <p class="page-subtitle text-muted">Manage your fleet drivers efficiently</p>
+            </div>
+            <a asp-action="Create" class="btn btn-primary btn-lg shadow">
+                <i class="fas fa-plus me-2"></i>Add New Driver
+            </a>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stats-card total-drivers">
+                <div class="stats-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stats-content">
+                    <h3 class="stats-number">@Model.TotalDrivers</h3>
+                    <p class="stats-label">Total Drivers</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stats-card available-drivers">
+                <div class="stats-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="stats-content">
+                    <h3 class="stats-number">@Model.AvailableDrivers</h3>
+                    <p class="stats-label">Available</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stats-card not-available-drivers">
+                <div class="stats-icon">
+                    <i class="fas fa-user-times"></i>
+                </div>
+                <div class="stats-content">
+                    <h3 class="stats-number">@Model.NotAvailableDrivers</h3>
+                    <p class="stats-label">Not Available</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stats-card utilization-rate">
+                <div class="stats-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <div class="stats-content">
+                    <h3 class="stats-number">@(Model.TotalDrivers > 0 ? Math.Round((double)Model.AvailableDrivers / Model.TotalDrivers * 100, 1) : 0)%</h3>
+                    <p class="stats-label">Utilization Rate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Drivers Section -->
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="drivers-section-card">
+                <div class="section-header">
+                    <h4 class="section-title">
+                        <i class="fas fa-user-check text-success me-2"></i>
+                        Available Drivers (@Model.AvailableDrivers)
+                    </h4>
+                </div>
+                <div class="drivers-list">
+                    @if (Model.AvailableDriversList.Any())
+                    {
+                        @foreach (var driver in Model.AvailableDriversList)
+                        {
+                            <div class="driver-card available" data-driver-id="@driver.Id">
+                                <div class="driver-avatar">
+                                    <img src="@driver.ProfileImage" alt="@driver.Name" class="avatar-img">
+                                    <div class="status-indicator available"></div>
+                                </div>
+                                <div class="driver-info">
+                                    <h6 class="driver-name">@driver.Name</h6>
+                                    <p class="driver-phone">
+                                        <i class="fas fa-phone me-1"></i>@driver.PhoneNumber
+                                    </p>
+                                    <p class="driver-location">
+                                        <i class="fas fa-map-marker-alt me-1"></i>@driver.Location
+                                    </p>
+                                </div>
+                                <div class="driver-actions">
+                                    <button class="btn btn-sm btn-outline-primary toggle-availability" data-driver-id="@driver.Id">
+                                        <i class="fas fa-toggle-on"></i>
+                                    </button>
+                                    <a asp-action="Details" asp-route-id="@driver.Id" class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-user-check text-muted"></i>
+                            <p class="text-muted">No available drivers</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Not Available Drivers Section -->
+        <div class="col-lg-6 mb-4">
+            <div class="drivers-section-card">
+                <div class="section-header">
+                    <h4 class="section-title">
+                        <i class="fas fa-user-times text-danger me-2"></i>
+                        Not Available Drivers (@Model.NotAvailableDrivers)
+                    </h4>
+                </div>
+                <div class="drivers-list">
+                    @if (Model.NotAvailableDriversList.Any())
+                    {
+                        @foreach (var driver in Model.NotAvailableDriversList)
+                        {
+                            <div class="driver-card not-available" data-driver-id="@driver.Id">
+                                <div class="driver-avatar">
+                                    <img src="@driver.ProfileImage" alt="@driver.Name" class="avatar-img">
+                                    <div class="status-indicator not-available"></div>
+                                </div>
+                                <div class="driver-info">
+                                    <h6 class="driver-name">@driver.Name</h6>
+                                    <p class="driver-phone">
+                                        <i class="fas fa-phone me-1"></i>@driver.PhoneNumber
+                                    </p>
+                                    <p class="driver-location">
+                                        <i class="fas fa-map-marker-alt me-1"></i>@driver.Location
+                                    </p>
+                                </div>
+                                <div class="driver-actions">
+                                    <button class="btn btn-sm btn-outline-success toggle-availability" data-driver-id="@driver.Id">
+                                        <i class="fas fa-toggle-off"></i>
+                                    </button>
+                                    <a asp-action="Details" asp-route-id="@driver.Id" class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-user-times text-muted"></i>
+                            <p class="text-muted">All drivers are available</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Drivers Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="drivers-table-card">
+                <div class="section-header">
+                    <h4 class="section-title">
+                        <i class="fas fa-table me-2"></i>
+                        All Drivers
+                    </h4>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover drivers-table">
+                        <thead>
+                            <tr>
+                                <th>Driver</th>
+                                <th>Contact</th>
+                                <th>Location</th>
+                                <th>Age</th>
+                                <th>License</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var driver in ViewBag.Drivers)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="@driver.ProfileImage" alt="@driver.Name" class="table-avatar me-3">
+                                            <div>
+                                                <h6 class="mb-0">@driver.Name</h6>
+                                                <small class="text-muted">NIC: @driver.NIC</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-phone me-1"></i>@driver.PhoneNumber
+                                    </td>
+                                    <td>
+                                        <i class="fas fa-map-marker-alt me-1"></i>@driver.Location
+                                    </td>
+                                    <td>@driver.Age years</td>
+                                    <td>@driver.DrivingLicense</td>
+                                    <td>
+                                        <span class="badge bg-@driver.StatusBadgeClass">@driver.Status</span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a asp-action="Details" asp-route-id="@driver.Id" class="btn btn-sm btn-outline-info" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@driver.Id" class="btn btn-sm btn-outline-warning" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@driver.Id" class="btn btn-sm btn-outline-danger" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Toggle driver availability
+            $('.toggle-availability').click(function() {
+                var driverId = $(this).data('driver-id');
+                var button = $(this);
+                var card = button.closest('.driver-card');
+                
+                $.post('@Url.Action("ToggleAvailability")', { id: driverId })
+                    .done(function(response) {
+                        if (response.success) {
+                            // Show success message
+                            showAlert('success', response.message);
+                            
+                            // Update UI
+                            if (response.isAvailable) {
+                                card.removeClass('not-available').addClass('available');
+                                button.removeClass('btn-outline-success').addClass('btn-outline-primary');
+                                button.find('i').removeClass('fa-toggle-off').addClass('fa-toggle-on');
+                                card.find('.status-indicator').removeClass('not-available').addClass('available');
+                            } else {
+                                card.removeClass('available').addClass('not-available');
+                                button.removeClass('btn-outline-primary').addClass('btn-outline-success');
+                                button.find('i').removeClass('fa-toggle-on').addClass('fa-toggle-off');
+                                card.find('.status-indicator').removeClass('available').addClass('not-available');
+                            }
+                            
+                            // Reload page after a short delay to update statistics
+                            setTimeout(function() {
+                                location.reload();
+                            }, 1500);
+                        } else {
+                            showAlert('danger', response.message);
+                        }
+                    })
+                    .fail(function() {
+                        showAlert('danger', 'An error occurred while updating driver status.');
+                    });
+            });
+        });
+        
+        function showAlert(type, message) {
+            var alertHtml = '<div class="alert alert-' + type + ' alert-dismissible fade show" role="alert">' +
+                message +
+                '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>' +
+                '</div>';
+            $('.container').prepend(alertHtml);
+            
+            // Auto-dismiss after 3 seconds
+            setTimeout(function() {
+                $('.alert').fadeOut();
+            }, 3000);
+        }
+    </script>
+}

@@ -1,0 +1,38 @@
+@model dynamic
+@{
+    ViewData["Title"] = ($"{Model?.Brand} {Model?.Model}") ?? "Car Details";
+}
+<div class="row">
+    <div class="col-md-6">
+        <img class="img-fluid rounded" src="@Model?.ImageUrl" alt="@Model?.Model" /
+    </div>
+    <div class="col-md-6">
+        <h2>@Model?.Brand @Model?.Model</h2>
+        <p class="text-muted">Seats: @Model?.Seats • @Model?.FuelType • @Model?.Transmission</p>
+        <h4 class="text-primary">₹@Model?.RatePerDay/day</h4>
+        <p>@Model?.Description</p>
+
+        @if (User?.Identity?.IsAuthenticated == true)
+        {
+            <form asp-controller="Bookings" asp-action="Create" method="post">
+                <input type="hidden" name="CarId" value="@Model?.Id" />
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <label class="form-label">Start Date</label>
+                        <input class="form-control" name="StartDate" type="date" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">End Date</label>
+                        <input class="form-control" name="EndDate" type="date" required />
+                    </div>
+                </div>
+                <button class="btn btn-success mt-3">Book Now</button>
+            </form>
+        }
+        else
+        {
+            <a class="btn btn-warning" asp-controller="Account" asp-action="Login">Login to Book</a>
+        }
+    </div>
+    </div>
+

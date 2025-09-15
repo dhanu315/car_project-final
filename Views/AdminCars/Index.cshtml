@@ -1,0 +1,189 @@
+@model IEnumerable<CRMS.ViewModels.CarListItemViewModel>
+@{
+    ViewData["Title"] = "Manage Cars";
+    ViewData["BodyClass"] = "admin-create-bg";
+}
+
+<div class="admin-create-overlay"></div>
+
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm customer-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="mb-1">Manage Cars</h4>
+                        <p class="text-muted mb-0">View and manage your car rental fleet</p>
+                    </div>
+                    <a class="btn btn-primary btn-lg" asp-action="Create">
+                        <i class="fas fa-plus me-2"></i>Add New Car
+                    </a>
+                </div>
+
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th><i class="fas fa-image me-1"></i>Image</th>
+                                    <th><i class="fas fa-car me-1"></i>Car Details</th>
+                                    <th><i class="fas fa-rupee-sign me-1"></i>Rate/Day</th>
+                                    <th><i class="fas fa-users me-1"></i>Seats</th>
+                                    <th class="text-center"><i class="fas fa-cogs me-1"></i>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var car in Model)
+                                {
+                                    <tr class="table-row-hover">
+                                        <td>
+                                            <div class="car-image-container">
+                                                <img src="@(string.IsNullOrEmpty(car.ImageUrl) ? "https://via.placeholder.com/80x50/007bff/ffffff?text=Car" : car.ImageUrl)" 
+                                                     alt="@car.Brand @car.Model" 
+                                                     class="car-thumbnail" />
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="car-details">
+                                                <h6 class="mb-1 fw-bold">@car.Brand @car.Model</h6>
+                                                <small class="text-muted">ID: #@car.Id</small>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="fw-bold text-primary">₹@car.RatePerDay</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-info">@car.Seats seats</span>
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group" role="group">
+                                                <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@car.Id">
+                                                    <i class="fas fa-edit me-1"></i>Edit
+                                                </a>
+                                                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@car.Id">
+                                                    <i class="fas fa-trash me-1"></i>Delete
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="fas fa-car fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No cars found</h5>
+                        <p class="text-muted">Start by adding your first car to the fleet.</p>
+                        <a class="btn btn-primary" asp-action="Create">
+                            <i class="fas fa-plus me-2"></i>Add Your First Car
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Light background for admin create page */
+body.admin-create-bg {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+}
+
+.admin-create-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: -1;
+}
+
+.customer-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 123, 255, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    backdrop-filter: blur(10px);
+}
+
+.customer-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 123, 255, 0.15) !important;
+    border-color: rgba(0, 123, 255, 0.2);
+}
+
+h4 {
+    color: #1a365d;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+p.text-muted {
+    color: #4a5568 !important;
+    font-weight: 500;
+}
+
+.btn {
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.car-thumbnail {
+    width: 80px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #e2e8f0;
+}
+
+.car-image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.car-details h6 {
+    color: #2d3748;
+    font-weight: 600;
+}
+
+.table-row-hover:hover {
+    background-color: rgba(49, 130, 206, 0.05);
+    transform: scale(1.01);
+    transition: all 0.2s ease-in-out;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: #4a5568;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 1rem 0.75rem;
+}
+
+.badge {
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+}
+
+.fas {
+    color: #3182ce;
+}
+</style>
+

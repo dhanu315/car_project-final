@@ -1,0 +1,26 @@
+@model dynamic
+@{
+    ViewData["Title"] = "Booking Details";
+    ViewData["BodyClass"] = "bookings-bg";
+}
+<h2>Booking #@Model?.Id</h2>
+
+<div class="card card-surface shadow-sm border-0">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h5>Car</h5>
+                <p>@Model?.CarName</p>
+                <p class="text-muted">@Model?.CarDetails</p>
+            </div>
+            <div class="col-md-6">
+                <h5>Period</h5>
+                <p>@Model?.StartDate.ToString("dd-MMM-yyyy") → @Model?.EndDate.ToString("dd-MMM-yyyy") (@Model?.TotalDays d)</p>
+                <h5 class="mt-3">Total</h5>
+                <p class="h5">₹@Model?.TotalAmount</p>
+                <span class="badge bg-@Model?.StatusBadgeClass">@Model?.Status</span>
+            </div>
+        </div>
+    </div>
+    </div>
+

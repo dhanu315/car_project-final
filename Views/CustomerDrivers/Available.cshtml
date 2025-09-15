@@ -1,0 +1,124 @@
+@model IEnumerable<CRMS.ViewModels.DriverViewModel>
+@{
+    ViewData["Title"] = "Available Drivers";
+    ViewData["BodyClass"] = "customer-bg";
+}
+
+<div class="customer-overlay"></div>
+
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm customer-card">
+            <div class="card-body d-flex flex-column flex-md-row align-items-md-center justify-content-between">
+                <div>
+                    <h4 class="mb-1">Available Drivers</h4>
+                    <p class="text-muted mb-0">Drivers ready to serve you right now.</p>
+                </div>
+                <div class="d-flex gap-2 mt-3 mt-md-0">
+                    <a class="btn btn-outline-primary" asp-action="Index">All Drivers</a>
+                    <a class="btn btn-primary" asp-controller="Cars" asp-action="Index">Book Car + Driver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var driver in Model)
+        {
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-sm customer-card h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start mb-3">
+                            <div class="ratio ratio-1x1 me-3" style="width: 80px; height: 80px;">
+                                <img class="w-100 h-100 object-fit-cover rounded-circle" 
+                                     src="@(string.IsNullOrEmpty(driver.ImageUrl) ? "https://via.placeholder.com/80x80/28a745/ffffff?text=" + driver.Name.Substring(0, 1) : driver.ImageUrl)" 
+                                     alt="@driver.Name" />
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5 class="card-title mb-1">@driver.Name</h5>
+                                <p class="text-muted small mb-1">@driver.Experience Experience</p>
+                                <span class="badge bg-success">
+                                    <i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>
+                                    Available Now
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center mb-1">
+                                <i class="fas fa-phone text-success me-2"></i>
+                                <span class="small">@driver.PhoneNumber</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-1">
+                                <i class="fas fa-id-card text-primary me-2"></i>
+                                <span class="small">License: @driver.LicenseNumber</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-rupee-sign text-primary me-2"></i>
+                                <span class="fw-semibold text-primary">₹@driver.RatePerDay<span class="text-muted small">/day</span></span>
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(driver.Description))
+                        {
+                            <p class="card-text small text-muted mb-3">@driver.Description</p>
+                        }
+
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-sm btn-success flex-grow-1" href="tel:@driver.PhoneNumber">
+                                <i class="fas fa-phone me-1"></i>
+                                Call Now
+                            </a>
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@driver.Id">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="card border-0 shadow-sm customer-card">
+                <div class="card-body text-center py-5">
+                    <i class="fas fa-user-clock fa-3x text-muted mb-3"></i>
+                    <h5 class="text-muted">No drivers available right now</h5>
+                    <p class="text-muted">All our drivers are currently busy. Please try again later or check all drivers.</p>
+                    <a class="btn btn-primary" asp-action="Index">View All Drivers</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+.card-title {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.badge {
+    font-size: 0.75rem;
+}
+
+.btn {
+    font-weight: 500;
+}
+
+.customer-card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.customer-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+}
+
+.badge.bg-success {
+    background-color: #28a745 !important;
+}
+</style>

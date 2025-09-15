@@ -1,0 +1,198 @@
+@model CRMS.ViewModels.CarEditViewModel
+@{
+    ViewData["Title"] = "Edit Car";
+    ViewData["BodyClass"] = "admin-create-bg";
+}
+
+<div class="admin-create-overlay"></div>
+
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm customer-card">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="me-3">
+                        <i class="fas fa-edit fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-1">Edit Car</h4>
+                        <p class="text-muted mb-0">Update car information and specifications</p>
+                    </div>
+                </div>
+
+                <form asp-action="Edit" method="post" class="needs-validation">
+                    <input type="hidden" asp-for="Id" />
+                    @await Html.PartialAsync("_Form", (CRMS.ViewModels.CarEditViewModel)Model)
+                    
+                    <div class="d-flex gap-3 mt-4">
+                        <button class="btn btn-primary btn-lg px-4" type="submit">
+                            <i class="fas fa-save me-2"></i>Update Car
+                        </button>
+                        <a class="btn btn-outline-secondary btn-lg px-4" asp-action="Index">
+                            <i class="fas fa-arrow-left me-2"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Light background for admin create page */
+body.admin-create-bg {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+}
+
+.admin-create-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: -1;
+}
+
+.customer-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 123, 255, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    backdrop-filter: blur(10px);
+}
+
+.customer-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 123, 255, 0.15) !important;
+    border-color: rgba(0, 123, 255, 0.2);
+}
+
+.card-title {
+    color: #1a365d;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+h4 {
+    color: #1a365d;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+p.text-muted {
+    color: #4a5568 !important;
+    font-weight: 500;
+}
+
+.form-label {
+    font-weight: 700;
+    color: #2d3748;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-control, .form-select {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    transition: all 0.3s ease-in-out;
+    background: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    color: #2d3748;
+    font-size: 1rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #3182ce;
+    box-shadow: 0 0 0 0.3rem rgba(49, 130, 206, 0.15);
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-1px);
+}
+
+.form-control::placeholder {
+    color: #a0aec0;
+    font-weight: 400;
+}
+
+.input-group-text {
+    background: linear-gradient(135deg, #3182ce, #2c5aa0);
+    color: white;
+    border: none;
+    font-weight: 600;
+    border-radius: 12px 0 0 12px;
+}
+
+.btn {
+    font-weight: 600;
+    border-radius: 12px;
+    transition: all 0.3s ease-in-out;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #3182ce, #2c5aa0);
+    border: none;
+    box-shadow: 0 4px 15px rgba(49, 130, 206, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(49, 130, 206, 0.4);
+    background: linear-gradient(135deg, #2c5aa0, #2a4d7c);
+}
+
+.btn-outline-secondary {
+    border: 2px solid #e2e8f0;
+    color: #4a5568;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.btn-outline-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 1);
+    border-color: #cbd5e0;
+    color: #2d3748;
+}
+
+.text-danger {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e53e3e !important;
+}
+
+.form-text {
+    color: #718096 !important;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.fas {
+    color: #3182ce;
+}
+
+/* Enhanced card sections */
+.card-body {
+    padding: 2rem;
+}
+
+/* Better spacing */
+.row.g-4 > * {
+    padding: 1rem;
+}
+
+/* Enhanced input focus states */
+.form-control:focus + .form-text,
+.form-select:focus + .form-text {
+    color: #3182ce !important;
+    font-weight: 600;
+}
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

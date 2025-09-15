@@ -1,0 +1,224 @@
+@model CRMS.ViewModels.DriverViewModel
+@{
+    ViewData["Title"] = "Driver Details";
+    ViewData["BodyClass"] = "driver-details-bg";
+}
+
+<div class="driver-details-container">
+    <!-- Header Section -->
+    <div class="details-header mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <img src="@Model.ProfileImage" alt="@Model.Name" class="driver-avatar-large me-4">
+                <div>
+                    <h1 class="driver-name-large">@Model.Name</h1>
+                    <p class="driver-id text-muted">Driver ID: #@Model.Id</p>
+                    <span class="badge badge-lg bg-@Model.StatusBadgeClass">@Model.Status</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-lg">
+                    <i class="fas fa-edit me-2"></i>Edit Driver
+                </a>
+                <a asp-action="Index" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Back to List
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Personal Information Card -->
+        <div class="col-lg-4 mb-4">
+            <div class="info-card">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-user me-2"></i>
+                        Personal Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="info-item">
+                        <label>Full Name</label>
+                        <p>@Model.Name</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Age</label>
+                        <p>@Model.Age years old</p>
+                    </div>
+                    <div class="info-item">
+                        <label>NIC Number</label>
+                        <p>@Model.NIC</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Phone Number</label>
+                        <p>
+                            <i class="fas fa-phone me-1"></i>
+                            <a href="tel:@Model.PhoneNumber">@Model.PhoneNumber</a>
+                        </p>
+                    </div>
+                    <div class="info-item">
+                        <label>Location</label>
+                        <p>
+                            <i class="fas fa-map-marker-alt me-1"></i>
+                            @Model.Location
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Professional Information Card -->
+        <div class="col-lg-4 mb-4">
+            <div class="info-card">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-id-card me-2"></i>
+                        Professional Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="info-item">
+                        <label>Driving License</label>
+                        <p>@Model.DrivingLicense</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Current Status</label>
+                        <p>
+                            <span class="badge bg-@Model.StatusBadgeClass">@Model.Status</span>
+                        </p>
+                    </div>
+                    <div class="info-item">
+                        <label>Joined Date</label>
+                        <p>@Model.CreatedDate.ToString("MMMM dd, yyyy")</p>
+                    </div>
+                    <div class="info-item">
+                        <label>Experience</label>
+                        <p>@((DateTime.Now - Model.CreatedDate).Days) days with company</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Document View Card -->
+        <div class="col-lg-4 mb-4">
+            <div class="info-card">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-file-alt me-2"></i>
+                        Documents
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="document-preview">
+                        <img src="@Model.DocumentView" alt="Driver Document" class="document-image">
+                        <div class="document-overlay">
+                            <button class="btn btn-primary" onclick="viewDocument('@Model.DocumentView')">
+                                <i class="fas fa-expand me-1"></i>View Full Document
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row">
+        <div class="col-12">
+            <div class="quick-actions-card">
+                <div class="card-header">
+                    <h5 class="card-title">
+                        <i class="fas fa-bolt me-2"></i>
+                        Quick Actions
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-outline-primary w-100 action-btn" onclick="toggleAvailability(@Model.Id)">
+                                <i class="fas fa-toggle-@(Model.IsAvailable ? "on" : "off") me-2"></i>
+                                @(Model.IsAvailable ? "Mark Unavailable" : "Mark Available")
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="tel:@Model.PhoneNumber" class="btn btn-outline-success w-100 action-btn">
+                                <i class="fas fa-phone me-2"></i>Call Driver
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <button class="btn btn-outline-info w-100 action-btn" onclick="viewDocument('@Model.DocumentView')">
+                                <i class="fas fa-file-alt me-2"></i>View Documents
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger w-100 action-btn">
+                                <i class="fas fa-trash me-2"></i>Delete Driver
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Document Modal -->
+<div class="modal fade" id="documentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Driver Document</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="documentImage" src="" alt="Document" class="img-fluid">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <a id="downloadDocument" href="" class="btn btn-primary" download>
+                    <i class="fas fa-download me-1"></i>Download
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function viewDocument(imageUrl) {
+            $('#documentImage').attr('src', imageUrl);
+            $('#downloadDocument').attr('href', imageUrl);
+            $('#documentModal').modal('show');
+        }
+        
+        function toggleAvailability(driverId) {
+            $.post('@Url.Action("ToggleAvailability")', { id: driverId })
+                .done(function(response) {
+                    if (response.success) {
+                        showAlert('success', response.message);
+                        setTimeout(function() {
+                            location.reload();
+                        }, 1500);
+                    } else {
+                        showAlert('danger', response.message);
+                    }
+                })
+                .fail(function() {
+                    showAlert('danger', 'An error occurred while updating driver status.');
+                });
+        }
+        
+        function showAlert(type, message) {
+            var alertHtml = '<div class="alert alert-' + type + ' alert-dismissible fade show" role="alert">' +
+                message +
+                '<button type="button" class="btn-close" data-bs-dismiss="alert"></button>' +
+                '</div>';
+            $('.driver-details-container').prepend(alertHtml);
+            
+            setTimeout(function() {
+                $('.alert').fadeOut();
+            }, 3000);
+        }
+    </script>
+}

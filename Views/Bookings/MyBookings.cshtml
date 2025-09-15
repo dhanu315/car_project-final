@@ -1,0 +1,45 @@
+@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "My Bookings";
+    ViewData["BodyClass"] = "bookings-bg";
+}
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="mb-0">My Bookings</h2>
+    <div class="input-group" style="max-width: 280px;">
+        <span class="input-group-text bg-transparent border-end-0"><i class="bi bi-search"></i></span>
+        <input class="form-control border-start-0" placeholder="Search car or date" />
+    </div>
+    </div>
+
+<div class="card shadow-sm border-0 card-surface">
+<table class="table table-modern align-middle mb-0">
+    <thead>
+        <tr>
+            <th>Car</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Days</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (dynamic b in Model ?? Enumerable.Empty<dynamic>())
+    {
+        <tr>
+            <td>@b.CarName</td>
+            <td>@b.StartDate.ToString("dd-MMM-yyyy")</td>
+            <td>@b.EndDate.ToString("dd-MMM-yyyy")</td>
+            <td>@b.TotalDays</td>
+            <td>₹@b.TotalAmount</td>
+            <td><span class="badge bg-@b.StatusBadgeClass">@b.Status</span></td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-primary" asp-controller="Bookings" asp-action="Details" asp-route-id="@b.Id">View</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+    </table>
+    </div>
+

@@ -1,0 +1,12 @@
+@model CRMS.ViewModels.CarEditViewModel
+@{
+    ViewData["Title"] = "Delete Car";
+}
+<h2>Delete Car</h2>
+<div class="alert alert-warning">Are you sure you want to delete <strong>@Model?.Brand @Model?.Model</strong>?</div>
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </form>
+

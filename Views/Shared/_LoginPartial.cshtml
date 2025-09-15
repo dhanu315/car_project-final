@@ -1,0 +1,30 @@
+@{
+    var role = Context.Session.GetString("Role");
+    var name = Context.Session.GetString("UserName");
+}
+@if (!string.IsNullOrEmpty(role))
+{
+    <div class="dropdown">
+        <a class="btn btn-outline-light dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            @(name ?? "User") (@role)
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+            @if (string.Equals(role, "Customer", StringComparison.OrdinalIgnoreCase))
+            {
+                <li><a class="dropdown-item" asp-controller="Bookings" asp-action="MyBookings">My Bookings</a></li>
+                <li><a class="dropdown-item" asp-controller="Customer" asp-action="Dashboard">My Dashboard</a></li>
+            }
+            else if (string.Equals(role, "Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                <li><a class="dropdown-item" asp-controller="Admin" asp-action="Dashboard">Admin Dashboard</a></li>
+            }
+            <li><a class="dropdown-item" asp-controller="Account" asp-action="Logout">Logout</a></li>
+        </ul>
+    </div>
+}
+else
+{
+    <a class="btn btn-outline-light me-2" asp-controller="Account" asp-action="Login">Login</a>
+    <a class="btn btn-warning" asp-controller="Account" asp-action="Register">Register</a>
+}
+
