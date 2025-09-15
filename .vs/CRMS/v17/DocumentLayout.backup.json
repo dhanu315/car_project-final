@@ -56,7 +56,7 @@
               "RelativeDocumentMoniker": "Models\\DriverStorage.cs",
               "ToolTip": "D:\\Danushkar\\CarRental_Project_ByThanka\\CRMS\\Models\\DriverStorage.cs",
               "RelativeToolTip": "Models\\DriverStorage.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAowD0AAAAtAAAAAAAAAA==",
+              "ViewState": "AgIAACUAAAAAAAAAAAAkwEgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-15T06:53:27.064Z",
               "EditorCaption": ""
@@ -71,8 +71,7 @@
               "RelativeToolTip": "Views\\Cars\\Details.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABTAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-15T06:17:57.143Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T06:17:57.143Z"
             },
             {
               "$type": "Document",
@@ -84,8 +83,7 @@
               "RelativeToolTip": "Controllers\\CarsController.cs",
               "ViewState": "AgIAACQAAAAAAAAAAAAYwDQAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T06:17:07.281Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T06:17:07.281Z"
             },
             {
               "$type": "Document",
@@ -97,8 +95,7 @@
               "RelativeToolTip": "Views\\Cars\\Index.cshtml",
               "ViewState": "AgIAACEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-09-15T06:14:16.754Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T06:14:16.754Z"
             },
             {
               "$type": "Document",
@@ -110,8 +107,7 @@
               "RelativeToolTip": "Controllers\\AdminController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T03:19:07.532Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T03:19:07.532Z"
             },
             {
               "$type": "Document",
@@ -123,8 +119,7 @@
               "RelativeToolTip": "Controllers\\HomeController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-13T05:32:11.185Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-13T05:32:11.185Z"
             },
             {
               "$type": "Document",
@@ -136,8 +131,7 @@
               "RelativeToolTip": "ViewModels\\CarViewModels.cs",
               "ViewState": "AgIAAAoAAAAAAAAAAAA/wAEAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-13T05:34:01.356Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-13T05:34:01.356Z"
             },
             {
               "$type": "Document",
@@ -149,8 +143,7 @@
               "RelativeToolTip": "Models\\CarStorage.cs",
               "ViewState": "AgIAADUAAAAAAAAAAAAswEcAAAB8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-13T07:22:13.877Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-13T07:22:13.877Z"
             }
           ]
         }
